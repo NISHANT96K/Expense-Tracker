@@ -13,6 +13,12 @@ def create_app():
     app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///expenses.db"
     db.init_app(app)
 
+    with app.app_context():
+
+        from . import models
+
+        db.create_all()
+
 
     @app.route("/")
     def home():
